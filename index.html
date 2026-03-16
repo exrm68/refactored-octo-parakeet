@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>StreamX</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080810;--s:#0f0f1a;--s2:#16162a;--s3:#1e1e35;--ac:#e50914;--ac2:#ff6b35;--glow:rgba(229,9,20,0.25);--t:#f0f0f8;--t2:#8080a0;--br:rgba(255,255,255,0.07)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--t);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+.page{display:none;min-height:100vh}.page.active{display:block}.ps{padding-bottom:80px}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,16,.97);backdrop-filter:blur(20px);border-top:1px solid var(--br);display:flex;z-index:100}
+.ni{flex:1;padding:12px 0 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:all .2s}
+.ni .icon{font-size:20px}.ni .lbl{font-size:10px;font-weight:500;color:var(--t2);letter-spacing:.5px}
+.ni.active .lbl{color:var(--ac)}.ni.active .icon{filter:drop-shadow(0 0 6px var(--ac))}
+.hdr{padding:20px 16px 12px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;background:rgba(8,8,16,.97);backdrop-filter:blur(10px)}
+.logo{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:4px;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hbtn{width:36px;height:36px;background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;border:1px solid var(--br)}
+.feat{position:relative;margin:0 16px 24px;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#1a0a0a,#050514);border:1px solid rgba(229,9,20,.2);cursor:pointer;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.feat img.fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.fov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,16,.95) 0%,rgba(8,8,16,.3) 60%,transparent 100%)}
+.ficon{position:absolute;top:50%;left:50%;transform:translate(-50%,-65%);font-size:52px;opacity:.12}
+.fcnt{position:absolute;bottom:0;left:0;right:0;padding:16px}
+.fbadge{background:var(--ac);color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.ftitle2{font-family:'Bebas Neue',cursive;font-size:26px;letter-spacing:1px;line-height:1.1;margin-bottom:10px}
+.fbtns{display:flex;gap:8px}
+.bwn{background:var(--ac);color:#fff;border:none;padding:9px 18px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;box-shadow:0 4px 16px var(--glow)}
+.bmi{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:9px 16px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.sec{margin-bottom:24px}
+.sechdr{padding:0 16px 12px;display:flex;align-items:center;justify-content:space-between}
+.sectitle{font-family:'Bebas Neue',cursive;font-size:18px;letter-spacing:1.5px}
+.secmore{font-size:12px;color:var(--ac);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px}
+.vcard{background:var(--s);border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--br);transition:transform .2s;position:relative}
+.vcard:active{transform:scale(.96)}
+.cthumb{aspect-ratio:16/9;background:var(--s2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:30px}
+.cthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ctov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(8,8,16,.7) 0%,transparent 50%)}
+.cdur{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.85);color:#fff;font-size:10px;font-weight:600;padding:2px 5px;border-radius:4px}
+.cqual{position:absolute;top:6px;left:6px;background:var(--ac);color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px}
+.cmenu{position:absolute;top:6px;right:6px;width:28px;height:28px;background:rgba(0,0,0,.75);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer;z-index:2;color:#fff;font-weight:700}
+.cinfo{padding:10px}
+.ctitle{font-size:13px;font-weight:600;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{font-size:11px;color:var(--t2)}
+.empty{text-align:center;padding:40px 20px;color:var(--t2);grid-column:1/-1}
+.eico{font-size:48px;margin-bottom:12px;opacity:.4;display:block}
+.etxt{font-size:14px;line-height:1.6}
+.dhdr{padding:14px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:rgba(8,8,16,.97);backdrop-filter:blur(10px);z-index:50;border-bottom:1px solid var(--br)}
+.bbtn{width:36px;height:36px;background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:1px solid var(--br);flex-shrink:0}
+.dhtitle{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dthumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1a0505,#050514);display:flex;align-items:center;justify-content:center;font-size:64px;overflow:hidden}
+.dthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dtov{position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 60%)}
+.dtico{position:relative;z-index:1;opacity:.2}
+.dcnt{padding:16px}
+.dbadges{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.badge{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.bq{background:var(--ac);color:#fff}.bg2{background:var(--s2);color:var(--t2);border:1px solid var(--br)}
+.dtitle{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:1px;line-height:1.1;margin-bottom:8px}
+.dmeta{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.dmeta span{font-size:12px;color:var(--t2)}
+.ddesc{font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:20px}
+.wbtn{width:100%;background:linear-gradient(135deg,var(--ac),#c0392b);color:#fff;border:none;padding:17px;border-radius:14px;font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 24px var(--glow);transition:all .2s;margin-bottom:12px}
+.wbtn:active{transform:scale(.98)}
+.dlbtn{width:100%;background:var(--s2);color:var(--t);border:1px solid var(--br);padding:14px;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+#page-player{background:#000}
+.ptopbar{padding:10px 14px;display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.95);backdrop-filter:blur(10px);position:relative;z-index:10}
+.ptitle{font-family:'Bebas Neue',cursive;font-size:16px;letter-spacing:1px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcont{position:relative;width:100%;background:#000;touch-action:manipulation}
+.pcont.rotated{position:fixed;inset:0;z-index:999;width:100vh;height:100vw;left:calc((100vw - 100vh)/2);top:calc((100vh - 100vw)/2);transform:rotate(90deg);transform-origin:center center}
+.vel{width:100%;display:block;background:#000;max-height:56.25vw}
+.pcont.rotated .vel{width:100%;height:100%;max-height:100%;object-fit:contain}
+.cov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,transparent 50%,rgba(0,0,0,.3) 100%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pcont:hover .cov,.cov.vis{opacity:1;pointer-events:all}
+.cctrls{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:24px}
+.cbtn{width:52px;height:52px;background:rgba(255,255,255,.15);backdrop-filter:blur(4px);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;border:1px solid rgba(255,255,255,.2);font-size:20px;color:#fff}
+.cbtn.main{width:64px;height:64px;font-size:26px;background:rgba(229,9,20,.8);border-color:var(--ac)}
+.cbtn:active{transform:scale(.9)}
+.parea{padding:0 14px 4px}
+.ptime{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.7);margin-bottom:6px}
+.pbar{width:100%;height:4px;background:rgba(255,255,255,.2);border-radius:4px;position:relative;cursor:pointer}
+.pbuf{position:absolute;top:0;left:0;height:100%;background:rgba(255,255,255,.2);border-radius:4px}
+.pfill{height:100%;background:var(--ac);border-radius:4px;position:relative;transition:width .1s}
+.pdot{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:14px;height:14px;background:var(--ac);border-radius:50%;box-shadow:0 0 8px var(--glow)}
+.bctrls{display:flex;align-items:center;justify-content:space-between;padding:8px 14px 12px;gap:8px}
+.cleft,.cright{display:flex;align-items:center;gap:4px}
+.ctrlbtn{background:none;border:none;color:#fff;cursor:pointer;font-size:18px;padding:4px;display:flex;align-items:center;justify-content:center;opacity:.9;transition:opacity .2s,transform .15s}
+.ctrlbtn:active{transform:scale(.85)}
+.vslider{width:70px;height:4px;background:rgba(255,255,255,.2);border-radius:4px;outline:none;cursor:pointer;-webkit-appearance:none}
+.vslider::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--ac);border-radius:50%;cursor:pointer}
+.qbadge{background:rgba(229,9,20,.7);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:pointer;letter-spacing:.5px}
+.spop{position:absolute;bottom:60px;right:14px;background:rgba(15,15,26,.97);border:1px solid var(--br);border-radius:12px;padding:8px;display:none;z-index:20;min-width:100px}
+.spop.show{display:block}
+.sopt{padding:9px 14px;font-size:13px;cursor:pointer;border-radius:8px;transition:background .15s;text-align:center}
+.sopt:hover,.sopt.active{background:var(--s3);color:var(--ac)}
+.sind{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.6);border-radius:50px;padding:8px 16px;font-size:13px;color:#fff;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
+.sleft{left:14px}.sright{right:14px}
+.sind.show{opacity:1}
+.pinfo{background:var(--bg);padding:16px}
+.pvtitle{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:1px;margin-bottom:6px}
+.pvmeta{font-size:12px;color:var(--t2);margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap}
+.prow{display:flex;gap:10px}
+.pabtn{flex:1;padding:12px;border-radius:12px;border:1px solid var(--br);background:var(--s2);color:var(--t);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
+.pabtn:active{transform:scale(.97)}
+.ahdr{padding:20px 16px 16px;border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between}
+.atitle{font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:2px;color:var(--ac)}
+.abadge{background:rgba(229,9,20,.15);border:1px solid rgba(229,9,20,.3);color:var(--ac);font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px}
+.asec{padding:16px}
+.asectitle{font-size:12px;font-weight:700;color:var(--t2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:14px}
+.fg{margin-bottom:14px}
+.fl{font-size:12px;color:var(--t2);margin-bottom:6px;display:block;font-weight:500}
+.fi,.fta,.fsel{width:100%;background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:12px 14px;color:var(--t);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s}
+.fi:focus,.fta:focus,.fsel:focus{border-color:var(--ac)}
+.fta{resize:none;height:80px}
+.fsel option{background:var(--s2)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tprev{width:100%;aspect-ratio:16/9;background:var(--s2);border:2px dashed var(--br);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer;margin-bottom:14px;transition:border-color .2s;position:relative;overflow:hidden}
+.tprev:hover{border-color:var(--ac)}
+.tprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tpico{font-size:32px;opacity:.35}.tptxt{font-size:12px;color:var(--t2)}
+.addbtn{width:100%;background:linear-gradient(135deg,var(--ac),#c0392b);color:#fff;border:none;padding:15px;border-radius:12px;font-family:'Bebas Neue',cursive;font-size:20px;letter-spacing:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 20px var(--glow);margin-top:4px}
+.divx{height:1px;background:var(--br)}
+.avlist{padding:16px}
+.avi{background:var(--s);border:1px solid var(--br);border-radius:12px;padding:12px;display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.ath{width:80px;height:52px;background:var(--s2);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden;position:relative}
+.ath img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.aii{flex:1;min-width:0}
+.aititle{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.aimeta{font-size:11px;color:var(--t2)}
+.aiact{display:flex;gap:6px}
+.aiabtn{width:32px;height:32px;border-radius:8px;border:1px solid var(--br);background:var(--s2);color:var(--t);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+.aiabtn.del{color:var(--ac);border-color:rgba(229,9,20,.3);background:rgba(229,9,20,.1)}
+.ctxm{position:fixed;background:var(--s2);border:1px solid var(--br);border-radius:14px;padding:8px;z-index:200;min-width:180px;box-shadow:0 8px 32px rgba(0,0,0,.6);display:none}
+.ctxm.show{display:block}
+.ctxi{padding:11px 14px;border-radius:8px;font-size:14px;cursor:pointer;display:flex;align-items:center;gap:10px;transition:background .15s}
+.ctxi:hover{background:var(--s3)}
+.ctxi.danger{color:var(--ac)}
+.ctxdiv{height:1px;background:var(--br);margin:4px 0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:150;display:none}
+.ov.show{display:block}
+.ldr{display:none;position:fixed;inset:0;background:rgba(8,8,16,.92);z-index:500;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.ldr.show{display:flex}
+.spin{width:44px;height:44px;border:3px solid rgba(229,9,20,.2);border-top-color:var(--ac);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--s2);border:1px solid var(--br);border-radius:10px;padding:10px 18px;font-size:13px;z-index:600;transition:transform .3s;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="ldr" id="ldr"><div class="spin"></div><div style="font-size:13px;color:var(--t2)">Loading...</div></div>
+<div class="toast" id="toast"></div>
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<div class="ctxm" id="ctxm">
+  <div class="ctxi" onclick="cxa('watch')">▶️ Watch Now</div>
+  <div class="ctxi" onclick="cxa('dl')">⬇️ Download</div>
+  <div class="ctxi" onclick="cxa('share')">📤 Share</div>
+  <div class="ctxi" onclick="cxa('info')">ℹ️ More Info</div>
+  <div class="ctxdiv"></div>
+  <div class="ctxi danger" onclick="cxa('del')">🗑️ Delete</div>
+</div>
+
+<!-- HOME -->
+<div class="page active ps" id="page-home">
+  <div class="hdr"><div class="logo">STREAMX</div><div class="hbtn">🔍</div></div>
+  <div class="feat" id="fb" onclick="openFeat()">
+    <div class="ficon">🎬</div>
+    <div class="fov"></div>
+    <div class="fcnt">
+      <div class="fbadge">⭐ Featured</div>
+      <div class="ftitle2" id="ftitle">Add your first video</div>
+      <div class="fbtns">
+        <button class="bwn" onclick="event.stopPropagation();watchFeat()">▶ Watch</button>
+        <button class="bmi" onclick="event.stopPropagation();openFeat()">+ Info</button>
+      </div>
+    </div>
+  </div>
+  <div class="sec">
+    <div class="sechdr"><div class="sectitle">All Videos</div><div class="secmore" id="vcnt">0 videos</div></div>
+    <div class="grid" id="grid">
+      <div class="empty"><span class="eico">📭</span><div class="etxt">No videos yet.<br>Go to Admin!</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="page ps" id="page-detail">
+  <div class="dhdr"><div class="bbtn" onclick="goBack()">←</div><div class="dhtitle" id="dhtitle">Video</div></div>
+  <div class="dthumb" id="dthumb"><div class="dtico">🎬</div><div class="dtov"></div></div>
+  <div class="dcnt">
+    <div class="dbadges" id="dbadges"></div>
+    <div class="dtitle" id="dtitle">Title</div>
+    <div class="dmeta" id="dmeta"></div>
+    <div class="ddesc" id="ddesc">No description.</div>
+    <button class="wbtn" onclick="watchVideo()">▶ WATCH NOW</button>
+    <button class="dlbtn" onclick="doDl()">⬇️ Download</button>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div class="page" id="page-player">
+  <div class="ptopbar" id="ptopbar">
+    <div class="bbtn" onclick="goBack()" style="background:rgba(255,255,255,.08)">←</div>
+    <div class="ptitle" id="ptoptitle">Now Playing</div>
+  </div>
+  <div class="pcont" id="pcont">
+    <video class="vel" id="vel" playsinline preload="metadata"></video>
+    <div class="cov" id="cov">
+      <div class="sind sleft" id="sleft">⏪ 10s</div>
+      <div class="sind sright" id="sright">10s ⏩</div>
+      <div class="cctrls">
+        <div class="cbtn" onclick="seekBy(-10)">⏪</div>
+        <div class="cbtn main" id="ppbtn" onclick="togglePlay()">▶</div>
+        <div class="cbtn" onclick="seekBy(10)">⏩</div>
+      </div>
+      <div class="spop" id="spop">
+        <div class="sopt" onclick="setSpd(0.5)">0.5x</div>
+        <div class="sopt" onclick="setSpd(0.75)">0.75x</div>
+        <div class="sopt active" onclick="setSpd(1)">1x</div>
+        <div class="sopt" onclick="setSpd(1.25)">1.25x</div>
+        <div class="sopt" onclick="setSpd(1.5)">1.5x</div>
+        <div class="sopt" onclick="setSpd(2)">2x</div>
+      </div>
+      <div class="parea">
+        <div class="ptime"><span id="cur">0:00</span><span id="tot">0:00</span></div>
+        <div class="pbar" id="pbar" onclick="seekClick(event)">
+          <div class="pbuf" id="pbuf" style="width:0%"></div>
+          <div class="pfill" id="pfill" style="width:0%"><div class="pdot"></div></div>
+        </div>
+      </div>
+      <div class="bctrls">
+        <div class="cleft">
+          <button class="ctrlbtn" id="bppbtn" onclick="togglePlay()">▶</button>
+          <button class="ctrlbtn" onclick="toggleMute()" id="mutebtn">🔊</button>
+          <input type="range" class="vslider" id="vslider" min="0" max="1" step="0.05" value="1" oninput="setVol(this.value)">
+        </div>
+        <div class="cright">
+          <span class="qbadge" id="qbadge">HD</span>
+          <button class="ctrlbtn" id="spdbtn" onclick="toggleSpd()">1x</button>
+          <button class="ctrlbtn" onclick="toggleRot()" id="rotbtn">🔄</button>
+          <button class="ctrlbtn" onclick="toggleFS()">⛶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pinfo ps">
+    <div class="pvtitle" id="pvtitle">Now Playing</div>
+    <div class="pvmeta" id="pvmeta"></div>
+    <div class="prow">
+      <button class="pabtn" onclick="doDl()">⬇️ Download</button>
+      <button class="pabtn" onclick="doShare()">📤 Share</button>
+      <button class="pabtn" onclick="toggleRot()">🔄 Rotate</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div class="page ps" id="page-admin">
+  <div class="ahdr"><div class="atitle">⚙ Admin Panel</div><div class="abadge">ADMIN</div></div>
+  <div class="asec">
+    <div class="asectitle">Add New Video</div>
+    <div class="tprev" id="tprev"><div class="tpico">🖼️</div><div class="tptxt">Thumbnail preview</div></div>
+    <div class="fg"><label class="fl">🖼️ Thumbnail URL</label><input class="fi" id="ith" placeholder="https://..." oninput="prevThumb(this.value)"></div>
+    <div class="fg"><label class="fl">📝 Title *</label><input class="fi" id="iti" placeholder="Video title..."></div>
+    <div class="fg"><label class="fl">🎬 Video Link * (Bunny.net / Direct MP4)</label><input class="fi" id="iem" placeholder="https://vz-xxx.b-cdn.net/.../video.mp4"></div>
+    <div class="fg"><label class="fl">⬇️ Download Link</label><input class="fi" id="idl" placeholder="https://..."></div>
+    <div class="frow">
+      <div class="fg"><label class="fl">📺 Quality</label><select class="fsel" id="iql"><option>1080p</option><option>720p</option><option>480p</option><option>4K</option></select></div>
+      <div class="fg"><label class="fl">⏱️ Duration</label><input class="fi" id="idr" placeholder="1:30:00"></div>
+    </div>
+    <div class="fg"><label class="fl">🏷️ Genre</label><input class="fi" id="ign" placeholder="Action, Drama, 18+..."></div>
+    <div class="fg"><label class="fl">📄 Description</label><textarea class="fta" id="ids" placeholder="Short description..."></textarea></div>
+    <div class="fg"><label class="fl">⭐ Featured Banner?</label><select class="fsel" id="ift"><option value="no">No</option><option value="yes">Yes</option></select></div>
+    <button class="addbtn" onclick="addVid()">➕ ADD VIDEO</button>
+  </div>
+  <div class="divx"></div>
+  <div style="padding:16px 16px 8px"><div class="asectitle">Videos (<span id="vc2">0</span>)</div></div>
+  <div class="avlist" id="avlist"></div>
+</div>
+
+<!-- NAV -->
+<div class="bnav" id="bnav">
+  <div class="ni active" id="n-home" onclick="navTo('home',this)"><div class="icon">🏠</div><div class="lbl">Home</div></div>
+  <div class="ni" id="n-admin" onclick="navTo('admin',this)"><div class="icon">⚙️</div><div class="lbl">Admin</div></div>
+</div>
+
+<script>
+let vids=JSON.parse(localStorage.getItem('sx3')||'[]');
+let cur=null,ctxId=null,hist=[],curPg='home',rotated=false,ctrlTmr=null;
+function save(){localStorage.setItem('sx3',JSON.stringify(vids))}
+function navTo(n,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));
+  if(el)el.classList.add('active');
+  document.getElementById('bnav').style.display='flex';
+  hist.push(curPg);curPg=n;
+}
+function showPg(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+n).classList.add('active');
+  document.getElementById('bnav').style.display=n==='player'?'none':'flex';
+  hist.push(curPg);curPg=n;
+}
+function goBack(){
+  const ve=document.getElementById('vel');ve.pause();
+  if(rotated)toggleRot();
+  const p=hist.pop()||'home';
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('bnav').style.display='flex';
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('active'));
+  const nel=document.getElementById('n-'+p);if(nel)nel.classList.add('active');
+  curPg=p;
+}
+function em(g){if(!g)return'🎬';const l=g.toLowerCase();if(l.includes('action'))return'💥';if(l.includes('drama'))return'🎭';if(l.includes('comedy'))return'😂';if(l.includes('horror'))return'👻';if(l.includes('18')||l.includes('adult'))return'🔞';if(l.includes('music'))return'🎵';return'🎬';}
+function renderHome(){
+  const g=document.getElementById('grid');
+  document.getElementById('vcnt').textContent=vids.length+' video'+(vids.length!==1?'s':'');
+  if(!vids.length){g.innerHTML='<div class="empty"><span class="eico">📭</span><div class="etxt">No videos yet.<br>Go to Admin!</div></div>';document.getElementById('ftitle').textContent='Add your first video';return;}
+  const feat=vids.find(v=>v.featured)||vids[0];
+  document.getElementById('ftitle').textContent=feat.title;
+  const fb=document.getElementById('fb');
+  let fi=fb.querySelector('.fbg');
+  if(feat.thumb){if(!fi){fi=document.createElement('img');fi.className='fbg';fb.insertBefore(fi,fb.firstChild);}fi.src=feat.thumb;}
+  else if(fi)fi.remove();
+  g.innerHTML='';
+  vids.forEach(v=>{
+    const c=document.createElement('div');c.className='vcard';
+    c.innerHTML=`<div class="cmenu" onclick="event.stopPropagation();openCtx(event,${v.id})">⋮</div><div class="cthumb">${v.thumb?`<img src="${v.thumb}" loading="lazy">`:`<span>${em(v.genre)}</span>`}<div class="ctov"></div>${v.duration?`<div class="cdur">${v.duration}</div>`:''}<div class="cqual">${v.quality||'HD'}</div></div><div class="cinfo"><div class="ctitle">${v.title}</div><div class="cmeta">${v.genre||'Video'}</div></div>`;
+    c.onclick=()=>openDetail(v.id);g.appendChild(c);
+  });
+}
+function openFeat(){if(!vids.length)return;openDetail((vids.find(v=>v.featured)||vids[0]).id);}
+function watchFeat(){if(!vids.length)return;cur=vids.find(v=>v.featured)||vids[0];watchVideo();}
+function openDetail(id){
+  const v=vids.find(x=>x.id===id);if(!v)return;cur=v;
+  document.getElementById('dhtitle').textContent=v.title;
+  document.getElementById('dtitle').textContent=v.title;
+  document.getElementById('ddesc').textContent=v.desc||'No description available.';
+  const dt=document.getElementById('dthumb');
+  dt.innerHTML=`<div class="dtico">${em(v.genre)}</div><div class="dtov"></div>`;
+  if(v.thumb){const i=document.createElement('img');i.src=v.thumb;dt.insertBefore(i,dt.firstChild);}
+  document.getElementById('dbadges').innerHTML=`${v.quality?`<span class="badge bq">${v.quality}</span>`:''}${v.genre?`<span class="badge bg2">${v.genre}</span>`:''}`;
+  document.getElementById('dmeta').innerHTML=`${v.duration?`<span>⏱ ${v.duration}</span>`:''}<span>⚡ Fast CDN</span><span>📺 HD</span>`;
+  showPg('detail');
+}
+function watchVideo(){
+  if(!cur)return;
+  document.getElementById('ptoptitle').textContent=cur.title;
+  document.getElementById('pvtitle').textContent=cur.title;
+  document.getElementById('pvmeta').textContent=[cur.quality,cur.duration,cur.genre].filter(Boolean).join(' • ');
+  document.getElementById('qbadge').textContent=cur.quality||'HD';
+  const ve=document.getElementById('vel');
+  ve.src=cur.embed;ve.load();
+  showPg('player');showLdr();
+  ve.oncanplay=()=>hideLdr();
+  ve.onerror=()=>{hideLdr();toast('❌ Cannot load. Check link!');};
+  setTimeout(hideLdr,8000);
+  ve.ontimeupdate=updProg;
+  ve.onplay=()=>{document.getElementById('ppbtn').textContent='⏸';document.getElementById('bppbtn').textContent='⏸'};
+  ve.onpause=()=>{document.getElementById('ppbtn').textContent='▶';document.getElementById('bppbtn').textContent='▶'};
+  ve.onprogress=()=>{if(ve.buffered.length&&ve.duration)document.getElementById('pbuf').style.width=(ve.buffered.end(ve.buffered.length-1)/ve.duration*100)+'%';};
+  document.getElementById('pcont').onclick=showCtrl;
+}
+function showCtrl(){
+  const ov=document.getElementById('cov');ov.classList.add('vis');
+  clearTimeout(ctrlTmr);ctrlTmr=setTimeout(()=>ov.classList.remove('vis'),3000);
+}
+function togglePlay(){const ve=document.getElementById('vel');ve.paused?ve.play():ve.pause();showCtrl();}
+function seekBy(s){
+  const ve=document.getElementById('vel');
+  ve.currentTime=Math.max(0,Math.min(ve.duration||0,ve.currentTime+s));
+  const el=s<0?document.getElementById('sleft'):document.getElementById('sright');
+  el.classList.add('show');setTimeout(()=>el.classList.remove('show'),800);showCtrl();
+}
+function seekClick(e){
+  const ve=document.getElementById('vel');if(!ve.duration)return;
+  const b=document.getElementById('pbar').getBoundingClientRect();
+  ve.currentTime=((e.clientX-b.left)/b.width)*ve.duration;
+}
+function updProg(){
+  const ve=document.getElementById('vel');if(!ve.duration)return;
+  const p=ve.currentTime/ve.duration*100;
+  document.getElementById('pfill').style.width=p+'%';
+  document.getElementById('cur').textContent=fmt(ve.currentTime);
+  document.getElementById('tot').textContent=fmt(ve.duration);
+}
+function fmt(s){const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=Math.floor(s%60);if(h>0)return`${h}:${String(m).padStart(2,'0')}:${String(sc).padStart(2,'0')}`;return`${m}:${String(sc).padStart(2,'0')}`;}
+function toggleMute(){const ve=document.getElementById('vel');ve.muted=!ve.muted;document.getElementById('mutebtn').textContent=ve.muted?'🔇':'🔊';}
+function setVol(v){document.getElementById('vel').volume=v;}
+function setSpd(s){
+  document.getElementById('vel').playbackRate=s;
+  document.querySelectorAll('.sopt').forEach(e=>e.classList.toggle('active',parseFloat(e.textContent)===s));
+  document.getElementById('spdbtn').textContent=s+'x';
+  document.getElementById('spop').classList.remove('show');
+  document.getElementById('ov').classList.remove('show');
+}
+function toggleSpd(){const sp=document.getElementById('spop');sp.classList.toggle('show');document.getElementById('ov').classList.toggle('show',sp.classList.contains('show'));}
+function toggleRot(){
+  const pc=document.getElementById('pcont'),tb=document.getElementById('ptopbar');
+  rotated=!rotated;
+  if(rotated){pc.classList.add('rotated');tb.style.display='none';document.getElementById('rotbtn').style.color='var(--ac)';try{screen.orientation.lock('landscape').catch(()=>{});}catch(e){}toast('🔄 Rotated! Tap 🔄 to go back');}
+  else{pc.classList.remove('rotated');tb.style.display='flex';document.getElementById('rotbtn').style.color='#fff';try{screen.orientation.unlock();}catch(e){}}
+}
+function toggleFS(){const el=document.getElementById('pcont');if(!document.fullscreenElement){el.requestFullscreen&&el.requestFullscreen();}else{document.exitFullscreen&&document.exitFullscreen();}}
+function doDl(){if(!cur)return;const u=cur.download||cur.embed;if(u){window.open(u,'_blank');toast('⬇️ Download started!');}else toast('❌ No download link!');}
+function doShare(){if(!cur)return;const u=cur.embed||location.href;if(navigator.share)navigator.share({title:cur.title,url:u});else navigator.clipboard.writeText(u).then(()=>toast('✅ Link copied!'));}
+function openCtx(e,id){
+  e.preventDefault();e.stopPropagation();ctxId=id;cur=vids.find(v=>v.id===id);
+  const m=document.getElementById('ctxm'),r=e.target.getBoundingClientRect();
+  m.style.top=Math.min(r.bottom+4,window.innerHeight-230)+'px';m.style.right='16px';m.style.left='auto';
+  m.classList.add('show');document.getElementById('ov').classList.add('show');
+}
+function closeAll(){document.getElementById('ctxm').classList.remove('show');document.getElementById('spop').classList.remove('show');document.getElementById('ov').classList.remove('show');}
+function cxa(a){
+  closeAll();const v=vids.find(x=>x.id===ctxId);if(!v)return;cur=v;
+  if(a==='watch'){openDetail(v.id);setTimeout(watchVideo,50);}
+  else if(a==='dl')doDl();else if(a==='share')doShare();else if(a==='info')openDetail(v.id);else if(a==='del')delVid(v.id);
+}
+function prevThumb(u){
+  const p=document.getElementById('tprev');
+  if(u&&u.startsWith('http'))p.innerHTML=`<img src="${u}" onerror="this.remove()">`;
+  else p.innerHTML='<div class="tpico">🖼️</div><div class="tptxt">Thumbnail preview</div>';
+}
+function addVid(){
+  const ti=document.getElementById('iti').value.trim(),em2=document.getElementById('iem').value.trim();
+  if(!ti){toast('❌ Enter title!');return;}if(!em2){toast('❌ Enter video link!');return;}
+  const v={id:Date.now(),title:ti,embed:em2,download:document.getElementById('idl').value.trim(),thumb:document.getElementById('ith').value.trim(),quality:document.getElementById('iql').value,duration:document.getElementById('idr').value.trim(),genre:document.getElementById('ign').value.trim(),desc:document.getElementById('ids').value.trim(),featured:document.getElementById('ift').value==='yes'};
+  if(v.featured)vids.forEach(x=>x.featured=false);
+  vids.unshift(v);save();clrForm();renderHome();renderAdmin();toast('✅ Video added!');
+}
+function clrForm(){['iti','iem','idl','ith','idr','ign','ids'].forEach(id=>document.getElementById(id).value='');document.getElementById('iql').value='1080p';document.getElementById('ift').value='no';prevThumb('');}
+function delVid(id){if(!confirm('Delete?'))return;vids=vids.filter(v=>v.id!==id);save();renderHome();renderAdmin();toast('🗑️ Deleted!');}
+function renderAdmin(){
+  document.getElementById('vc2').textContent=vids.length;const l=document.getElementById('avlist');
+  if(!vids.length){l.innerHTML='<div class="empty"><span class="eico">📭</span><div class="etxt">No videos yet</div></div>';return;}
+  l.innerHTML='';
+  vids.forEach(v=>{const el=document.createElement('div');el.className='avi';
+    el.innerHTML=`<div class="ath">${v.thumb?`<img src="${v.thumb}">`:em(v.genre)}${v.featured?'<div style="position:absolute;top:2px;right:2px;font-size:10px">⭐</div>':''}</div><div class="aii"><div class="aititle">${v.title}</div><div class="aimeta">${v.quality||'HD'} • ${v.duration||'—'} • ${v.genre||'Video'}</div></div><div class="aiact"><div class="aiabtn" onclick="openDetail(${v.id})">▶</div><div class="aiabtn del" onclick="delVid(${v.id})">🗑</div></div>`;
+    l.appendChild(el);
+  });
+}
+function showLdr(){document.getElementById('ldr').classList.add('show')}
+function hideLdr(){document.getElementById('ldr').classList.remove('show')}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+if(window.Telegram&&window.Telegram.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand();}
+renderHome();renderAdmin();
+</script>
+</body>
+</html>
